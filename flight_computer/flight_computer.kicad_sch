@@ -1,0 +1,1606 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "1957642f-b982-47d3-ba38-29187ed0013d")
+	(paper "A4")
+	(lib_symbols
+		(symbol "Mechanical:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole_Pad"
+				(at 0 4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole with connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*Pad*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_Pad_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_1_1"
+				(pin input line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 82.55 109.22) (xy 115.57 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0dda803c-b898-49b2-8365-a08ce3fecb46")
+	)
+	(wire
+		(pts
+			(xy 153.67 52.07) (xy 184.15 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26d3c2bd-cde7-401f-8c9e-9a77cc3731cd")
+	)
+	(wire
+		(pts
+			(xy 82.55 57.15) (xy 115.57 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3267f4b2-6d79-4a42-96da-3c8db3267ea7")
+	)
+	(wire
+		(pts
+			(xy 153.67 69.85) (xy 184.15 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cb5f7d2-406b-4fe5-9ded-6c3931e9a46a")
+	)
+	(wire
+		(pts
+			(xy 153.67 57.15) (xy 184.15 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40e259a2-9bf5-4859-bb63-c9ed234f1fd8")
+	)
+	(wire
+		(pts
+			(xy 82.55 113.03) (xy 115.57 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a8fd6a6-1629-4080-a203-e11e2f09eb5b")
+	)
+	(wire
+		(pts
+			(xy 153.67 111.76) (xy 184.15 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c24647e-0256-4202-9039-1895da7098f5")
+	)
+	(wire
+		(pts
+			(xy 153.67 49.53) (xy 184.15 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65b90dc3-f553-4f52-8643-35ff33932129")
+	)
+	(wire
+		(pts
+			(xy 153.67 93.98) (xy 184.15 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "678dc10c-7dff-4a79-8d1f-fc4cdad358f6")
+	)
+	(wire
+		(pts
+			(xy 153.67 106.68) (xy 184.15 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70f33249-64e3-47b6-bcb3-df6ceb409875")
+	)
+	(wire
+		(pts
+			(xy 82.55 54.61) (xy 115.57 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c574c45-f4ed-4f0e-ac75-754938ad531e")
+	)
+	(wire
+		(pts
+			(xy 153.67 114.3) (xy 184.15 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e243219-8f00-4d5e-a123-92e2c7d34e31")
+	)
+	(wire
+		(pts
+			(xy 153.67 59.69) (xy 184.15 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fa480d3-667f-4d69-bd2d-8def7cdfedd9")
+	)
+	(wire
+		(pts
+			(xy 153.67 67.31) (xy 184.15 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fd7a97f-379f-4758-ad48-9e0f2dedd314")
+	)
+	(wire
+		(pts
+			(xy 153.67 64.77) (xy 184.15 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a581101f-c75c-4f10-b5f3-fc648c7da81f")
+	)
+	(wire
+		(pts
+			(xy 82.55 92.71) (xy 115.57 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab4adca4-7b0f-4c85-9162-e03639bf8c25")
+	)
+	(wire
+		(pts
+			(xy 82.55 88.9) (xy 115.57 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b121c2bf-d71c-4da5-a458-daa38038628d")
+	)
+	(wire
+		(pts
+			(xy 82.55 52.07) (xy 115.57 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d024eaab-35f2-46de-b427-f4e9b34f3db6")
+	)
+	(wire
+		(pts
+			(xy 153.67 91.44) (xy 184.15 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db8b0ce0-6f35-4c71-a9bb-22c3d403f6fc")
+	)
+	(wire
+		(pts
+			(xy 153.67 86.36) (xy 184.15 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dec1be26-4461-4475-a117-1d795229561b")
+	)
+	(wire
+		(pts
+			(xy 153.67 54.61) (xy 184.15 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5d5eaaa-f4ec-4955-a12c-c8c02312effa")
+	)
+	(wire
+		(pts
+			(xy 82.55 62.23) (xy 115.57 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f997c7a1-78fd-4661-a2b3-2e0f5b703ffd")
+	)
+	(wire
+		(pts
+			(xy 82.55 49.53) (xy 115.57 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9cbc811-bb4c-428b-a0ce-e81ec28ffdb7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 41.91 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "13a8ed70-6aac-4696-bd6b-17c5dc259ab9")
+		(property "Reference" "#PWR03"
+			(at 41.91 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 41.91 160.3431 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 41.91 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 41.91 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 41.91 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "52c433ee-7b07-4754-8e08-da374b5b61a3")
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 31.75 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6b08f84e-1462-4688-ae79-a4a389687cb5")
+		(property "Reference" "#PWR01"
+			(at 31.75 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 31.75 160.3431 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 31.75 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 31.75 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 31.75 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "41e44eb5-c14f-4011-bb69-5b0ff4991bf1")
+		)
+		(instances
+			(project ""
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 36.83 153.67 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "b15d3518-9eb7-4c51-ac15-5ab39004b0b7")
+		(property "Reference" "H2"
+			(at 35.56 149.352 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 39.37 154.8821 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
+			(at 36.83 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 36.83 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 36.83 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4768482a-f182-4b10-af3b-68b056a03ce6")
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 31.75 153.67 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "bb123ca4-6766-46ea-8486-f42c69f514f6")
+		(property "Reference" "H1"
+			(at 30.48 149.352 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 34.29 154.8821 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
+			(at 31.75 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 31.75 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 31.75 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0f257ef8-a275-47f7-98c6-8a0315dabf24")
+		)
+		(instances
+			(project ""
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 36.83 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d5c5644a-e988-461b-821b-a5000bd3f051")
+		(property "Reference" "#PWR02"
+			(at 36.83 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 36.83 160.3431 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 36.83 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 36.83 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 36.83 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9b51f646-5dcf-4914-a0c2-f0cc6a4d4e49")
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 41.91 153.67 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e35b9964-90c5-4ee2-bf51-b8bb675bc41b")
+		(property "Reference" "H3"
+			(at 40.64 149.352 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 44.45 154.8821 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
+			(at 41.91 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 41.91 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 41.91 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ed831eba-3c24-4c9c-80ee-f9e3aba27834")
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 184.15 104.14)
+		(size 20.32 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "0a60a7ee-dd4c-44cc-9b94-14a61aa88fbf")
+		(property "Sheetname" "Pyro 2"
+			(at 184.15 103.4284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pyro.kicad_sch"
+			(at 184.15 117.4246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "FIRE" input
+			(at 184.15 106.68 180)
+			(uuid "9ac00dc9-a986-45aa-8148-4088b09903aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PY_I" output
+			(at 184.15 114.3 180)
+			(uuid "e01f3f06-3bdc-44f4-989c-6fcb013ca4cc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PY_V" output
+			(at 184.15 111.76 180)
+			(uuid "3cda8771-ec27-49bf-a244-6a1f1bdfe926")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 184.15 45.72)
+		(size 43.18 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "1aa71a10-82e9-4f9c-8d94-e5e223a0183a")
+		(property "Sheetname" "RF"
+			(at 184.15 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rf.kicad_sch"
+			(at 184.15 74.2446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GPIO0" output
+			(at 184.15 64.77 180)
+			(uuid "c8e19ac8-7911-41c6-8b88-ece653523ec2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO2" output
+			(at 184.15 67.31 180)
+			(uuid "bb046ea6-c79f-49d1-908b-dee39cf6ce6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GPIO3" output
+			(at 184.15 69.85 180)
+			(uuid "0a1fc7f2-1afe-490d-8737-728c3c37f2f5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCLK" input
+			(at 184.15 54.61 180)
+			(uuid "6cf4857f-5b7b-472c-b777-258dd07da4c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SI" input
+			(at 184.15 57.15 180)
+			(uuid "9d984f8e-30de-4c93-80a0-4bf760243d42")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SO" output
+			(at 184.15 59.69 180)
+			(uuid "a3b1631f-9eb5-4b9d-b6eb-81e79f2b76fa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{CS}" input
+			(at 184.15 52.07 180)
+			(uuid "ec12fb03-61cc-4a39-8e3b-8345a644a204")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{RESET}" input
+			(at 184.15 49.53 180)
+			(uuid "4006386d-deaa-4b81-bd7c-84e8db0521e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 41.91 41.91)
+		(size 40.64 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "260aacb4-15cf-42dc-8591-8c1263f73393")
+		(property "Sheetname" "Power"
+			(at 41.91 41.1984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 41.91 67.8946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BATT_I" output
+			(at 82.55 52.07 0)
+			(uuid "b59df236-db85-4d12-a716-a87782f0b9f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BATT_V" output
+			(at 82.55 49.53 0)
+			(uuid "bdbb570c-acde-4245-a45e-64deb2a0e041")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PYRO_V" output
+			(at 82.55 54.61 0)
+			(uuid "96372965-0fe7-4d37-958d-d7ab9838493f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SERVO_V" output
+			(at 82.55 57.15 0)
+			(uuid "301ba1d1-68b0-44e4-8ff4-559d8dec413e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SERVO_EN" input
+			(at 82.55 62.23 0)
+			(uuid "a2e08225-c7e0-4310-83ff-75e3bb853480")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 62.23 83.82)
+		(size 20.32 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "81adbe32-caca-4d35-b4c6-c76fe14cadbc")
+		(property "Sheetname" "Servo 1"
+			(at 62.23 83.1084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "servo.kicad_sch"
+			(at 62.23 98.3746 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PWM" input
+			(at 82.55 88.9 0)
+			(uuid "81c76864-88bc-4700-9e5b-08a69a0473e5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SERVO_I" output
+			(at 82.55 92.71 0)
+			(uuid "7a9ebc64-fbc5-45f6-9b14-b4fc4f68c344")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 62.23 104.14)
+		(size 20.32 13.97)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "82ce9fde-d4ec-46ac-b1a6-89113295e937")
+		(property "Sheetname" "Servo 2"
+			(at 62.23 103.4284 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "servo.kicad_sch"
+			(at 62.23 118.6946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PWM" input
+			(at 82.55 109.22 0)
+			(uuid "6cb5bf92-7201-4cd7-a79e-ac2055e68b7e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SERVO_I" output
+			(at 82.55 113.03 0)
+			(uuid "2425672b-f7bd-4c2f-aaf6-5a90ce6cb312")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 184.15 83.82)
+		(size 20.32 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "e33df875-95d4-408a-b1f9-55fc0a35acce")
+		(property "Sheetname" "Pyro 1"
+			(at 184.15 83.1084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pyro.kicad_sch"
+			(at 184.15 97.1046 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "FIRE" input
+			(at 184.15 86.36 180)
+			(uuid "4e31ab45-ab42-4ea2-84c5-7ef7dd3ab800")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PY_I" output
+			(at 184.15 93.98 180)
+			(uuid "3924d121-6100-46d2-95cb-18fc03b84bfb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PY_V" output
+			(at 184.15 91.44 180)
+			(uuid "19731537-aca8-4c56-9da2-e156e7c618f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 115.57 41.91)
+		(size 38.1 87.63)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f4863bed-b2d9-4672-ab15-679b46d25f15")
+		(property "Sheetname" "MCU"
+			(at 115.57 41.1984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 115.57 130.1246 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "BATT_I" input
+			(at 115.57 52.07 180)
+			(uuid "943ac9e1-7ffa-472e-95b7-f16f2f54a578")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BATT_V" input
+			(at 115.57 49.53 180)
+			(uuid "011b44dd-8b76-4002-83f5-54bc83766626")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CS_RF" output
+			(at 153.67 52.07 0)
+			(uuid "e5209f1e-b8b3-4b9b-b0cd-1ea8633bf13b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "MISO" input
+			(at 153.67 59.69 0)
+			(uuid "3756361f-f6f1-45af-9e5c-88b6124fe384")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "MOSI" output
+			(at 153.67 54.61 0)
+			(uuid "e7e468f6-b520-48e6-923f-9953bb237a45")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PWM1" output
+			(at 115.57 88.9 180)
+			(uuid "44f7a476-b850-4221-9be5-8e96f97f3f14")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM2" output
+			(at 115.57 109.22 180)
+			(uuid "7c45f06b-801a-433d-b4fc-34bf18244c2d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PY1_I" input
+			(at 153.67 93.98 0)
+			(uuid "9483a6ac-fc6b-433e-bf04-5bf5b79176b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PY1_V" input
+			(at 153.67 91.44 0)
+			(uuid "33541d41-b948-4bd5-a295-9b1050529cef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PY2_I" input
+			(at 153.67 114.3 0)
+			(uuid "0534df11-e057-46a0-a29e-e3ba434a5e2b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PY2_V" input
+			(at 153.67 111.76 0)
+			(uuid "082fa80c-9d00-4bcc-9478-34cb3156daa4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PYRO_V" input
+			(at 115.57 54.61 180)
+			(uuid "9bbecc5e-c239-4bfe-99f2-f378a0801d9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SCK" output
+			(at 153.67 57.15 0)
+			(uuid "246240f0-f9b1-4024-9a5e-43329a6b68a3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SERV1_I" input
+			(at 115.57 92.71 180)
+			(uuid "6dc45292-c6e0-421e-bf8f-1504dabaa4d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SERV2_I" input
+			(at 115.57 113.03 180)
+			(uuid "c85f577a-5702-41c2-b762-cb06429ac6be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SERVO_V" input
+			(at 115.57 57.15 180)
+			(uuid "6d75fe77-a571-459a-901f-fedc3dffa314")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "FIRE_PY1" output
+			(at 153.67 86.36 0)
+			(uuid "2f30ec09-1443-468f-9d84-2750a1ab54ac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "FIRE_PY2" output
+			(at 153.67 106.68 0)
+			(uuid "3d3bfc2d-5de3-4f31-bc4b-c46a20a94210")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_GPIO0" input
+			(at 153.67 64.77 0)
+			(uuid "a817f237-bf1e-4f6f-b4a1-5cd5cb2005ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_GPIO2" input
+			(at 153.67 67.31 0)
+			(uuid "0e26ec24-a5f0-4ac4-bddd-646227459592")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_GPIO3" input
+			(at 153.67 69.85 0)
+			(uuid "ce0a0633-0b99-4cea-a52f-56727676a655")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_~{RESET}" output
+			(at 153.67 49.53 0)
+			(uuid "63bf1cd4-d5ea-4a48-902f-63ac473cfa19")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SERVO_EN" output
+			(at 115.57 62.23 180)
+			(uuid "9f991b1f-e815-4f6b-bf48-53ba2be98a42")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "flight_computer"
+				(path "/1957642f-b982-47d3-ba38-29187ed0013d"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

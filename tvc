@@ -1,0 +1,23 @@
+stable model rocket flight using TVC instead of aerodynamic. Electronic parachute recovery.
+
+start with electronic altimeter with aero-stabilized to test state estimation, deployment. then graduate to TVC.
+
+altimeter requirements
+    two servo outputs
+    two pyro outputs (engine and chute)
+    power from battery (charging?)
+    wireless link to the ground
+    IMU + barometer
+    SD card logging
+    small form factor - 54mm rockets
+design goals
+    featureful, eg pyro continuity detection, screw switch
+    easy to mechanically integrate
+    hobby motor scale - don't worry about high forces/vibe, super high altitudes or ranges, etc
+
+tm values
+    battery voltage current
+    pyro voltages, currents
+    screw switch arming state
+    USB presence?
+    servo voltage, currents
