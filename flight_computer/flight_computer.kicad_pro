@@ -192,6 +192,7 @@
         0.34925,
         0.4064,
         0.8128,
+        1.27,
         1.6256
       ],
       "tuning_pattern_settings": {
@@ -654,14 +655,6 @@
     [
       "0a60a7ee-dd4c-44cc-9b94-14a61aa88fbf",
       "Pyro 2"
-    ],
-    [
-      "81adbe32-caca-4d35-b4c6-c76fe14cadbc",
-      "Servo 1"
-    ],
-    [
-      "82ce9fde-d4ec-46ac-b1a6-89113295e937",
-      "Servo 2"
     ]
   ],
   "text_variables": {}
