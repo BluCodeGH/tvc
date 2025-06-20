@@ -9474,7 +9474,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "LSM6DSO"
+		(property "Value" "LSM6DSR"
 			(at 172.3233 87.9644 0)
 			(effects
 				(font

@@ -4877,7 +4877,7 @@
 		(at 201.93 22.86 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
@@ -6934,7 +6934,7 @@
 		(at 219.71 34.29 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
@@ -7203,7 +7203,7 @@
 		(at 219.71 22.86 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
@@ -7545,18 +7545,17 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "990e8f40-b295-4b61-8ea1-5d8bd2c09771")
 		(property "Reference" "Y1"
-			(at 105.7932 158.8534 0)
+			(at 90.678 159.258 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "R2016-40.000-10-F-1010-EXT"
-			(at 105.7932 161.2777 0)
+		(property "Value" "ABM10-40.000MHZ-D30-T3"
+			(at 103.3742 161.2777 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8094,7 +8093,7 @@
 		(at 201.93 34.29 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
