@@ -11694,7 +11694,7 @@
 		(property "Reference" "J6"
 			(at -1.298 -2.8155 90)
 			(layer "F.SilkS")
-			(uuid "45f15681-8a4f-406c-b804-5e9691079e36")
+			(uuid "1e9db639-532c-4d91-96f0-dcb156a91f7f")
 			(effects
 				(font
 					(size 1 1)
@@ -11705,7 +11705,7 @@
 		(property "Value" "OSTTE020104"
 			(at 1.75 4.72 90)
 			(layer "F.Fab")
-			(uuid "642fe18e-11bf-4e11-bad0-ffeeb5eb42c1")
+			(uuid "1d7a113b-24c5-4199-880d-93cc2064c259")
 			(effects
 				(font
 					(size 1 1)
@@ -11717,7 +11717,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "be46f83e-c835-4b78-b5f8-9cc4eaa865f9")
+			(uuid "eeccb2f6-4ee4-4a94-9594-2487a9bda384")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11729,7 +11729,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a4c43937-c9bb-4ba6-a298-33d5711050f5")
+			(uuid "d9fd10f9-781d-4b80-92b7-80dac847f646")
 			(effects
 				(font
 					(size 1.27 1.27)

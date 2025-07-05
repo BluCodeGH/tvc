@@ -1,3 +1,4 @@
+#include "stm32h5xx.h"
 #include <stdint.h>
 #include <memory.h>
 
@@ -5,6 +6,7 @@ extern uint32_t _etext, _sdata, _edata, _sbss, _ebss, _sidata;
 void main(void);
 
 void startup(void) {
+    SystemInit();
     // Copy .data from FLASH to SRAM
     size_t data_size = (size_t)&_edata - (size_t)&_sdata;
     uint8_t *flash_data = (uint8_t*) &_sidata; // Data load address (in flash)
