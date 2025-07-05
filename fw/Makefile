@@ -16,10 +16,16 @@ SOURCES = $(shell find . -name "*.c") $(shell find . -name "*.S")
 OBJECTS := $(patsubst %.c, $(BUILDDIR)/%.o, $(patsubst %.S, $(BUILDDIR)/%.o, $(SOURCES)))
 DEPENDS := $(patsubst %.c, $(BUILDDIR)/%.d, $(patsubst %.S, $(BUILDDIR)/%.d, $(SOURCES)))
 
-build: $(BUILDDIR)/$(EXECUTABLE).bin
+OPENOCD = /opt/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.externaltools.openocd.linux64_2.4.100.202501161620/tools/bin/openocd
+OPENOCDPATH = /opt/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.debug.openocd_2.3.100.202501240831/resources/openocd/st_scripts
 
-flash: $(BUILDDIR)/$(EXECUTABLE).bin
-	st-flash write $< 0x08000000
+build: $(BUILDDIR)/$(EXECUTABLE).elf
+
+flash: $(BUILDDIR)/$(EXECUTABLE).elf
+	$(OPENOCD) -s $(OPENOCDPATH) -f interface/stlink-dap.cfg -f target/stm32h5x.cfg -c "program $< verify reset exit"
+
+debug: $(BUILDDIR)/$(EXECUTABLE).elf
+	$(OPENOCD) -s $(OPENOCDPATH) -f interface/stlink-dap.cfg -f target/stm32h5x.cfg -c "program $< verify reset" & gdb
 
 .PHONY: clean
 clean:
