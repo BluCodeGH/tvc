@@ -23,3 +23,15 @@ void gpio_set_pull(GPIO_TypeDef *bank, uint8_t pin, gpio_pull_t pull) {
     uint32_t offset = pin * 2;
     set_field(&bank->PUPDR, 0x3 << offset, pull);
 }
+
+void gpio_set_open_drain(GPIO_TypeDef *bank, uint8_t pin, bool open_drain) {
+    assert(bank);
+    assert(pin <= 15);
+    set_field(&bank->OTYPER, 0x1 << pin, open_drain);
+}
+
+void gpio_set(GPIO_TypeDef *bank, uint8_t pin, bool value) {
+    assert(bank);
+    assert(pin <= 15);
+    set_field(&bank->ODR, 0x1 << pin, value);
+}

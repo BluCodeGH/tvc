@@ -1,18 +1,28 @@
-#include "util/assert.h"
+#include "driver/cc1200.h"
+#include "driver/flash.h"
+#include "driver/lsm6dsr.h"
+#include "driver/ms5607.h"
+#include "peripheral/gpio.h"
+#include "peripheral/i2c.h"
 #include "peripheral/spi.h"
 #include "peripheral/rcc.h"
-#include "driver/cc1200.h"
+#include "peripheral/systick.h"
+#include "util/assert.h"
 #include "stm32h5xx.h"
-#include "util/util.h"
 
 void main(void) {
-    rcc_init();
-    set_field(&GPIOA->MODER, GPIO_MODER_MODE10, 0x1);
-    while (1) {
-        GPIOA->ODR ^= (1 << 10);
-        for (uint32_t i = 0; i < 1000000; i++);
-    }
+    assert(rcc_init());
+    assert(systick_init());
+    __enable_irq();
     assert(spi_init());
     assert(cc1200_init());
-    while (1);
+    assert(flash_init());
+    assert(i2c_init());
+    assert(lsm6dsr_init());
+    assert(ms5607_init());
+    gpio_set_mode(GPIOA, 10, GPIO_MODE_OUTPUT);
+    while (1) {
+        GPIOA->ODR ^= (1 << 10);
+        delay_ms(500);
+    }
 }

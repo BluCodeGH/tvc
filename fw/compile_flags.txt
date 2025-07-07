@@ -2,5 +2,3 @@
 -ICMSIS/Device/ST/STM32H5xx/Include
 -ICMSIS/Include
 -I.
--ffreestanding
--nostdlib

@@ -30,7 +30,3 @@ void startup(void) {
 
     while (1);
 }
-
-void default_handler(void) {
-    while (1);
-}

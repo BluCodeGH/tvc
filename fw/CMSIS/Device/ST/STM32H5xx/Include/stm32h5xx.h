@@ -116,7 +116,7 @@
 #elif defined(STM32H503xx)
   #include "stm32h503xx.h"
 #elif defined(STM32H523xx)
-  #include "stm32h523xx.h"
+  #include "stm32h523xx.h" // IWYU pragma: export
 #elif defined(STM32H533xx)
   #include "stm32h533xx.h"
 #else

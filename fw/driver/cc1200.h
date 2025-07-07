@@ -1,5 +1,6 @@
 #pragma once
 #include <stdbool.h>
+#include <inttypes.h>
 
 bool cc1200_init(void);
 
@@ -71,3 +72,5 @@ typedef enum {
     CC1200_SWORRST,
     CC1200_SNOP
 } cc1200_command_t;
+
+uint8_t cc1200_reg_read(cc1200_reg_t address);

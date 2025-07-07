@@ -1,4 +1,5 @@
 #pragma once
+#include <stdbool.h>
 #include "stm32h5xx.h"
 
 void gpio_set_alternate(GPIO_TypeDef *bank, uint8_t pin, uint8_t function);
@@ -17,3 +18,7 @@ typedef enum {
     GPIO_PULL_DOWN = 2,
 } gpio_pull_t;
 void gpio_set_pull(GPIO_TypeDef *bank, uint8_t pin, gpio_pull_t pull);
+
+void gpio_set_open_drain(GPIO_TypeDef *bank, uint8_t pin, bool open_drain);
+
+void gpio_set(GPIO_TypeDef *bank, uint8_t pin, bool value);

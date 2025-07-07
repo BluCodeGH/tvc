@@ -1,3 +1,4 @@
 #pragma once
+#include <stdbool.h>
 
-void rcc_init(void);
+bool rcc_init(void);
