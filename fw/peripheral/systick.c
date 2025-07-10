@@ -6,7 +6,7 @@ bool systick_init(void) {
     return res == 0;
 }
 
-uint32_t ticks;
+volatile uint32_t ticks;
 void SysTick_Handler(void) {
     ticks++;
 }

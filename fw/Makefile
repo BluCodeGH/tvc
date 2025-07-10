@@ -1,7 +1,7 @@
 CC=arm-none-eabi-gcc
 OBJCOPY=arm-none-eabi-objcopy
 WARNINGS=-Wall -Wextra -Wpedantic -Wno-unused-const-variable
-CFLAGS=-mcpu=cortex-m33 -mthumb -nostdlib -MMD -MP -g3 -O2 $(WARNINGS) -ffreestanding $(shell cat compile_flags.txt)
+CFLAGS=-mcpu=cortex-m33 -mthumb -nostdlib -MMD -MP -g3 $(WARNINGS) -ffreestanding $(shell cat compile_flags.txt)
 
 LINKER_FILE=linker_script.ld
 LDFLAGS=-T $(LINKER_FILE) -lgcc
