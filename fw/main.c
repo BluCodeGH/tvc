@@ -8,17 +8,18 @@
 #include "peripheral/spi.h"
 #include "peripheral/rcc.h"
 #include "peripheral/systick.h"
-#include "peripheral/usb.h"
+#include "peripheral/usb/usb.h"
+#include "peripheral/usb/app_cdc_acm.h"
 #include "util/assert.h"
 #include "stm32h5xx.h"
 
 void main(void) {
+    print("power on, ONE\r\n");
     assert(rcc_init());
     assert(systick_init());
     __enable_irq();
     assert(usb_init());
     assert(adc_init());
-    uint8_t val = adc_convert();
     assert(spi_init());
     assert(cc1200_init());
     assert(flash_init());
@@ -29,5 +30,12 @@ void main(void) {
     while (1) {
         GPIOA->ODR ^= (1 << 10);
         delay_ms(500);
+        print("hi adc=");
+        uint32_t val = adc_convert();
+        print_u32(val);
+        print(", tx_count=");
+        extern uint32_t tx_counter;
+        print_u32(tx_counter);
+        print("\r\n");
     }
 }
