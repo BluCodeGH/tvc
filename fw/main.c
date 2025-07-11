@@ -30,12 +30,6 @@ void main(void) {
     while (1) {
         GPIOA->ODR ^= (1 << 10);
         delay_ms(500);
-        print("hi adc=");
-        uint32_t val = adc_convert();
-        print_u32(val);
-        print(", tx_count=");
-        extern uint32_t tx_counter;
-        print_u32(tx_counter);
-        print("\r\n");
+        cc1200_rx();
     }
 }
