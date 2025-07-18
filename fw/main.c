@@ -26,10 +26,23 @@ void main(void) {
     assert(i2c_init());
     assert(lsm6dsr_init());
     assert(ms5607_init());
+    gpio_set(GPIOA, 10, true);
     gpio_set_mode(GPIOA, 10, GPIO_MODE_OUTPUT);
     while (1) {
-        GPIOA->ODR ^= (1 << 10);
-        delay_ms(500);
+        #if 0
+        if (got_data) {
+            gpio_set(GPIOA, 10, false);
+            cc1200_tx();
+            delay_ms(100);
+            gpio_set(GPIOA, 10, true);
+            delay_ms(100);
+            got_data = false;
+        }
+        #else
         cc1200_rx();
+        gpio_set(GPIOA, 10, false);
+        delay_ms(100);
+        gpio_set(GPIOA, 10, true);
+        #endif
     }
 }

@@ -61,10 +61,12 @@ void usb_app_tx_complete(uint32_t endpoint) {
 }
 
 uint8_t lineCoding[7];
+volatile bool got_data = false;
 void usb_app_out(uint32_t endpoint) {
     if (endpoint == 2) { // we got some serial data
         //size_t size = read_pma(endpoint, sizeof(buffer), buffer);
         //usb_transmit(endpoint, size, buffer);
+        got_data = true;
         return;
     }
     if (endpoint == 0) {

@@ -15,12 +15,11 @@ typedef struct {
     size_t tx_buffer_size;
 } endpoint_status_t;
 
-typedef struct {
+struct {
     uint8_t address;
     uint32_t pma_next_buff;
     endpoint_status_t endpoints[8];
-} usb_status_t;
-usb_status_t usb_status = {0};
+} usb_status = {0};
 
 bool usb_init(void) {
     PWR->USBSCR |= PWR_USBSCR_USB33SV; // power up usb 3.3V core

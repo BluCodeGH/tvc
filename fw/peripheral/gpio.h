@@ -22,3 +22,4 @@ void gpio_set_pull(GPIO_TypeDef *bank, uint8_t pin, gpio_pull_t pull);
 void gpio_set_open_drain(GPIO_TypeDef *bank, uint8_t pin, bool open_drain);
 
 void gpio_set(GPIO_TypeDef *bank, uint8_t pin, bool value);
+bool gpio_get(GPIO_TypeDef *bank, uint8_t pin);

@@ -6,6 +6,9 @@ bool cc1200_init(void);
 void cc1200_rx(void);
 void cc1200_tx(void);
 
+// To be implemented by app
+void cc1200_app_rx(uint8_t len, uint8_t *buf);
+
 typedef enum {
     CC1200_IOCFG3,
     CC1200_IOCFG2,

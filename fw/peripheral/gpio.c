@@ -35,3 +35,9 @@ void gpio_set(GPIO_TypeDef *bank, uint8_t pin, bool value) {
     assert(pin <= 15);
     set_field(&bank->ODR, 0x1 << pin, value);
 }
+
+bool gpio_get(GPIO_TypeDef *bank, uint8_t pin) {
+    assert(bank);
+    assert(pin <= 15);
+    return get_field(bank->IDR, 0x1 << pin);
+}
