@@ -9,12 +9,13 @@
 #include "peripheral/rcc.h"
 #include "peripheral/systick.h"
 #include "peripheral/usb/usb.h"
-#include "peripheral/usb/app_cdc_acm.h"
+#include "peripheral/usb/app_acm.h"
 #include "util/assert.h"
 #include "stm32h5xx.h"
+#include "util/util.h"
 
 void main(void) {
-    print("power on, ONE\r\n");
+    print(acm_tx, "power on, ONE\r\n");
     assert(rcc_init());
     assert(systick_init());
     __enable_irq();
@@ -28,21 +29,23 @@ void main(void) {
     assert(ms5607_init());
     gpio_set(GPIOA, 10, true);
     gpio_set_mode(GPIOA, 10, GPIO_MODE_OUTPUT);
+    uint32_t last_led_time = uptime_ms();
     while (1) {
-        #if 0
-        if (got_data) {
-            gpio_set(GPIOA, 10, false);
-            cc1200_tx();
-            delay_ms(100);
-            gpio_set(GPIOA, 10, true);
-            delay_ms(100);
-            got_data = false;
+        cc1200_service();
+        acm_service();
+        if (uptime_ms() - last_led_time > 300) {
+            last_led_time = uptime_ms();
+            gpio_toggle(GPIOA, 10);
         }
-        #else
-        cc1200_rx();
-        gpio_set(GPIOA, 10, false);
-        delay_ms(100);
-        gpio_set(GPIOA, 10, true);
-        #endif
+        delay_ms(1);
     }
+}
+
+void cc1200_app_rx(uint8_t len, uint8_t *buf) {
+    acm_tx(len, buf);
+}
+
+void acm_app_rx(size_t len, uint8_t *buf) {
+    //acm_tx(len, buf);
+    cc1200_tx(len, buf);
 }

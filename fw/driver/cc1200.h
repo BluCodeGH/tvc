@@ -1,10 +1,11 @@
 #pragma once
 #include <stdbool.h>
 #include <inttypes.h>
+#include <stddef.h>
 
 bool cc1200_init(void);
-void cc1200_rx(void);
-void cc1200_tx(void);
+void cc1200_tx(size_t size, uint8_t *msg);
+void cc1200_service(void);
 
 // To be implemented by app
 void cc1200_app_rx(uint8_t len, uint8_t *buf);

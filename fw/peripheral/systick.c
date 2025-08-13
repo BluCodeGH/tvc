@@ -11,6 +11,10 @@ void SysTick_Handler(void) {
     ticks++;
 }
 
+uint32_t uptime_ms() {
+    return ticks;
+}
+
 void delay_ms(uint32_t milliseconds) {
     uint32_t start = ticks;
     uint32_t end = start + milliseconds;

@@ -6,6 +6,7 @@
 #include "util/util.h"
 
 volatile struct {
+    bool rx_pending;
     bool tx_pending;
 } cc1200_state = {0};
 
@@ -75,59 +76,22 @@ bool cc1200_fifo_write(uint8_t size, uint8_t *data) {
     return spi_rf_transact(size + 1, tx, rx);
 }
 
-void cc1200_tx(void) {
+void cc1200_tx(size_t size, uint8_t *msg) {
+    assert(size < 128);
     cc1200_command_strobe(CC1200_SFTX);
-    char *msg = "WRRTMC WRRTMC WRRTMC WRRTMC WRRTMC WRRTMC WRRTMC ";
-    cc1200_reg_write(CC1200_FIFO, 7*7);
-    cc1200_fifo_write(7*7, (uint8_t*)msg);
+    cc1200_reg_write(CC1200_FIFO, size);
+    cc1200_fifo_write(size, msg);
+    //cc1200_state.tx_pending = true;
     cc1200_command_strobe(CC1200_STX);
-    uint8_t status = 0;
-    while (1) {
-        delay_ms(1);
-        status = cc1200_command_strobe(CC1200_SNOP);
-        if ((status & 0x70) == 0x70) { // tx FIFO error
-            break;
-        }
-        if ((status & 0x70) == 0) { // gone back to IDLE state
-            break;
-        }
-    }
-}
-
-void cc1200_rx(void) {
-    uint8_t buf[64];
-    for (uint32_t i = 0; i < 64; i++) {
-        buf[i] = 0;
-    }
-    cc1200_command_strobe(CC1200_SFRX);
-    cc1200_command_strobe(CC1200_SRX);
-    uint8_t rxbytes = 0;
-    while (1) {
-        delay_ms(1);
-        rxbytes = cc1200_reg_extended_read(CC1200_NUM_RXBYTES);
-        if (rxbytes > 0) break;
-        uint8_t status = cc1200_command_strobe(CC1200_SNOP);
-        if ((status & 0x70) == 0) { // gone back to IDLE state
-            __BKPT();
-            cc1200_command_strobe(CC1200_SRX);
-        }
-    }
-    delay_ms(10);
-    rxbytes = cc1200_reg_extended_read(CC1200_NUM_RXBYTES);
-    /*while (rxbytes < len + 2) {
-        delay_ms(1);
-    }*/
-    for (uint8_t i = 0; i < rxbytes; i++) {
-        buf[i] = cc1200_reg_read(CC1200_FIFO);
-    }
-    cc1200_command_strobe(CC1200_SIDLE);
-    __BKPT();
 }
 
 // Falling edge of PC14 (GPIO2), RX complete or TX complete
 void EXTI14_IRQHandler(void) {
     bool rx_pending = gpio_get(GPIOC, 13); // GPIO0 mapped to RXFIFO_THR
-    if (!rx_pending) {
+    __BKPT();
+    if (rx_pending) {
+        cc1200_state.rx_pending = true;
+    } else {
         // Probably just finished a TX, or RX had a CRC error but ok to occasionally drop a pending TX
         cc1200_state.tx_pending = false;
     }
@@ -135,6 +99,9 @@ void EXTI14_IRQHandler(void) {
 
 void cc1200_service(void) {
     uint8_t status = cc1200_command_strobe(CC1200_SNOP) & 0x70;
+    if (status == 0x00) { // IDLE
+        cc1200_command_strobe(CC1200_SRX);
+    }
     if (status == 0x60) {
         // RX fifo error, clear fifo and restart RX
         cc1200_command_strobe(CC1200_SFRX);
@@ -145,8 +112,8 @@ void cc1200_service(void) {
         cc1200_command_strobe(CC1200_SRX);
         cc1200_state.tx_pending = false;
     }
-    bool rx_pending = gpio_get(GPIOC, 13); // GPIO0 mapped to RXFIFO_THR
-    if (rx_pending) {
+    if (cc1200_state.rx_pending) {
+        cc1200_state.rx_pending = false;
         uint8_t buf[128];
         uint8_t len = cc1200_reg_read(CC1200_FIFO);
         if (len > 128) {
@@ -159,7 +126,7 @@ void cc1200_service(void) {
         }
         cc1200_app_rx(len, buf);
     }
-    if (cc1200_state.tx_pending) {
+    if (status == 0x10 && cc1200_state.tx_pending) {
         // Attempt to start TX (pending CCA)
         cc1200_command_strobe(CC1200_STX);
     }
