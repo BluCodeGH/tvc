@@ -52,12 +52,17 @@ bool cc1200_fifo_read(uint8_t size, uint8_t *data) {
         return false;
     }
 
-    uint8_t tx[size];
+    uint8_t tx[size + 1];
     tx[0] = 0xC0 | CC1200_FIFO;
-    for (uint8_t i = 1; i < size; i++) {
+    for (uint8_t i = 1; i < size + 1; i++) {
         tx[i] = 0;
     }
-    return spi_rf_transact(size, tx, data);
+    uint8_t rx[size + 1];
+    bool res = spi_rf_transact(size + 1, tx, rx);
+    for (uint8_t i = 0; i < size; i++) {
+        data[i] = rx[i + 1];
+    }
+    return res;
 }
 
 bool cc1200_fifo_write(uint8_t size, uint8_t *data) {
@@ -68,9 +73,8 @@ bool cc1200_fifo_write(uint8_t size, uint8_t *data) {
 
     uint8_t tx[size + 1];
     tx[0] = 0x40 | CC1200_FIFO;
-    for (uint8_t i = 1; i < size + 1; i++) {
-        tx[i] = *data;
-        data++;
+    for (uint8_t i = 0; i < size; i++) {
+        tx[i + 1] = data[i];
     }
     uint8_t rx[size + 1];
     return spi_rf_transact(size + 1, tx, rx);
@@ -78,17 +82,17 @@ bool cc1200_fifo_write(uint8_t size, uint8_t *data) {
 
 void cc1200_tx(size_t size, uint8_t *msg) {
     assert(size < 128);
-    cc1200_command_strobe(CC1200_SFTX);
-    cc1200_reg_write(CC1200_FIFO, size);
-    cc1200_fifo_write(size, msg);
+    //assert(cc1200_command_strobe(CC1200_SFTX));
+    assert(cc1200_reg_write(CC1200_FIFO, size));
+    assert(cc1200_fifo_write(size, msg));
     //cc1200_state.tx_pending = true;
     cc1200_command_strobe(CC1200_STX);
 }
 
 // Falling edge of PC14 (GPIO2), RX complete or TX complete
 void EXTI14_IRQHandler(void) {
+    EXTI->FPR1 |= EXTI_FPR1_FPIF14; // clear interrupt
     bool rx_pending = gpio_get(GPIOC, 13); // GPIO0 mapped to RXFIFO_THR
-    __BKPT();
     if (rx_pending) {
         cc1200_state.rx_pending = true;
     } else {
@@ -120,7 +124,8 @@ void cc1200_service(void) {
             cc1200_command_strobe(CC1200_SFRX);
             return;
         }
-        if (!cc1200_fifo_read(len, buf)) {
+        // + 2 for the extra RSSI and LQI
+        if (!cc1200_fifo_read(len + 2, buf)) {
             cc1200_command_strobe(CC1200_SFRX);
             return;
         }
@@ -196,8 +201,13 @@ bool cc1200_init(void) {
     cc1200_reg_extended_write(CC1200_XOSC5,0x0E);         //Crystal Oscillator Configuration Reg. 5
     cc1200_reg_extended_write(CC1200_XOSC1,0x03);         //Crystal Oscillator Configuration Reg. 1
 
-    set_field(&EXTI->EXTICR[4], EXTI_EXTICR4_EXTI14, 0x2); // PC14 is EXTI 14
+    __disable_irq();
+    set_field(&EXTI->EXTICR[3], EXTI_EXTICR4_EXTI14, 0x2); // PC14 is EXTI 14
     EXTI->FTSR1 |= EXTI_FTSR1_FT14; // Enable falling edge trigger on EXTI 14
+    EXTI->IMR1 |= EXTI_IMR1_IM14; // Enable EXTI 14
+    NVIC_SetPriority(EXTI14_IRQn, 5);
+    NVIC_EnableIRQ(EXTI14_IRQn);
+    __enable_irq();
 
     return true;
 }

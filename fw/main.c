@@ -15,7 +15,6 @@
 #include "util/util.h"
 
 void main(void) {
-    print(acm_tx, "power on, ONE\r\n");
     assert(rcc_init());
     assert(systick_init());
     __enable_irq();
@@ -43,9 +42,14 @@ void main(void) {
 
 void cc1200_app_rx(uint8_t len, uint8_t *buf) {
     acm_tx(len, buf);
+    //print(acm_tx, "\r\n");
+    //print_u32(acm_tx, buf[len]);
+    //print(acm_tx, " ");
+    //print_u32(acm_tx, buf[len + 1]);
+    //print(acm_tx, "\r\n");
 }
 
 void acm_app_rx(size_t len, uint8_t *buf) {
-    //acm_tx(len, buf);
+    acm_tx(len, buf);
     cc1200_tx(len, buf);
 }
