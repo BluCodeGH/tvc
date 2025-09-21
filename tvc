@@ -21,3 +21,27 @@ tm values
     screw switch arming state
     USB presence?
     servo voltage, currents
+
+telemetry
+    easy to add new channels
+        telemeter("name", value)
+        don't require changes on ground side to support new channels
+            how to get names to ground then?
+                send names/types periodically, but less frequently then data
+                ground could request to be sent names on connect?
+    stream over radio
+    record to flash
+    download from flash over USB
+    download from flash over radio?
+    fixed TM frequency
+        aggregate a bunch of points and then send
+        only transmit points that actually changed?
+        want to efficiently handle both rapidly updating data and rarely changing / static
+        plus support console output?
+    message format
+        <msg type: 8><msg content: ..124>
+        telem is msg type 0
+            content <channel: 8><channel-specific value>...
+            type specific content can be 1/2/4/8 byte number, or length + string data
+        metadata is msg type 1
+            content <channel: 8><type: 8><length: 8><name: length*8>

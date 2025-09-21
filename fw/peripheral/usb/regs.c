@@ -42,7 +42,7 @@ size_t read_pma(uint32_t endpoint, size_t max_size, uint8_t *dest) {
         source++;
     }
     for (; i < size; i += 1) {
-        *dest = (*source >> (i % 4)) & 0xFF;
+        *dest = (*source >> ((i % 4) * 8)) & 0xFF;
         dest++;
     }
     return size;

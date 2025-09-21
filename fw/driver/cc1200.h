@@ -212,7 +212,19 @@ typedef enum {
     CC1200_SNOP
 } cc1200_command_t;
 
+typedef enum {
+    CC1200_STATE_IDLE,
+    CC1200_STATE_RX,
+    CC1200_STATE_TX,
+    CC1200_STATE_FSTXON,
+    CC1200_STATE_CALIBRATE,
+    CC1200_STATE_SETTLING,
+    CC1200_STATE_RX_ERR,
+    CC1200_STATE_TX_ERR,
+} cc1200_state_t;
+
 uint8_t cc1200_reg_read(cc1200_reg_t address);
 uint8_t cc1200_reg_extended_read(cc1200_reg_extended_t address);
 bool cc1200_reg_write(cc1200_reg_t address, uint8_t val);
 bool cc1200_reg_extended_write(cc1200_reg_extended_t address, uint8_t val);
+cc1200_state_t cc1200_get_state(void);

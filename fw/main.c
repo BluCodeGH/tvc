@@ -10,6 +10,7 @@
 #include "peripheral/systick.h"
 #include "peripheral/usb/usb.h"
 #include "peripheral/usb/app_acm.h"
+#include "telemetry.h"
 #include "util/assert.h"
 #include "stm32h5xx.h"
 #include "util/util.h"
@@ -32,24 +33,21 @@ void main(void) {
     while (1) {
         cc1200_service();
         acm_service();
+        telem_service();
         if (uptime_ms() - last_led_time > 300) {
             last_led_time = uptime_ms();
             gpio_toggle(GPIOA, 10);
+            telem_uint32("uptime_ms", last_led_time);
         }
         delay_ms(1);
     }
 }
 
 void cc1200_app_rx(uint8_t len, uint8_t *buf) {
-    acm_tx(len, buf);
-    //print(acm_tx, "\r\n");
-    //print_u32(acm_tx, buf[len]);
-    //print(acm_tx, " ");
-    //print_u32(acm_tx, buf[len + 1]);
-    //print(acm_tx, "\r\n");
+    telem_buf("msg", len, buf);
 }
 
 void acm_app_rx(size_t len, uint8_t *buf) {
-    acm_tx(len, buf);
+    telem_buf("msg", len, buf);
     cc1200_tx(len, buf);
 }

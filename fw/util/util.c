@@ -35,3 +35,28 @@ void print_u32(printer_t printer, uint32_t val) {
     }
     printer(sizeof(res) - res_start, res + res_start);
 }
+
+void print_hex(printer_t printer, size_t len, uint8_t *buf) {
+    uint8_t res[len * 2];
+    for (size_t i = 0; i < len; i++) {
+        static const char* hex = "0123456789ABCDEF";
+        res[i*2] = hex[buf[i] >> 4];
+        res[i*2 + 1] = hex[buf[i] & 0xF];
+    }
+    printer(len * 2, res);
+}
+
+bool str_eq(const char *a, const char *b) {
+    if (a == NULL || b == NULL) return a == b;
+    while (*a && *b) {
+        if (*a++ != *b++) return false;
+    }
+    return *a == *b;
+}
+
+size_t strlen(const char *str) {
+    if (str == NULL) return 0;
+    size_t len;
+    for (len = 0; str[len] != 0; len++);
+    return len;
+}

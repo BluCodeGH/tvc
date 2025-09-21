@@ -19,8 +19,8 @@ bool adc_init(void) {
     while (!(ADC1->ISR & ADC_ISR_ADRDY)); // wait for ADC ready
 
     set_field(&ADC1->SMPR1, ADC_SMPR1_SMP0, 0x1); // 6.5 clock cycle = 203ns, min is 165ns
-    //set_field(&ADC1->SQR1, ADC_SQR1_SQ1, 15); // channel 15, Vbat
-    set_field(&ADC1->SQR1, ADC_SQR1_SQ1, 1); // channel 1, PY1_V
+    set_field(&ADC1->SQR1, ADC_SQR1_SQ1, 15); // channel 15, Vbat
+    //set_field(&ADC1->SQR1, ADC_SQR1_SQ1, 1); // channel 1, PY1_V
     set_field(&ADC1->SQR1, ADC_SQR1_L, 0); // sequence length 1
     set_field(&ADC1->CFGR, ADC_CFGR_CONT, 0); // non-continuous conversion
     set_field(&ADC1->CFGR, ADC_CFGR_EXTEN, 0); // software-triggered conversion
