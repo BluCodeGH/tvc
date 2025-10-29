@@ -2,13 +2,14 @@
 #include <stdbool.h>
 #include <inttypes.h>
 #include <stddef.h>
+#include "util/packet.h"
 
 bool cc1200_init(void);
-void cc1200_tx(size_t size, uint8_t *msg);
+void cc1200_tx(const packet_t *pkt);
 void cc1200_service(void);
 
 // To be implemented by app
-void cc1200_app_rx(uint8_t len, uint8_t *buf);
+void cc1200_app_rx(packet_t *pkt);
 
 typedef enum {
     CC1200_IOCFG3,

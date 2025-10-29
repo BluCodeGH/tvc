@@ -4,9 +4,8 @@
 #include "telemetry.h"
 #include "util/assert.h"
 #include "peripheral/spi.h"
-#include "util/util.h"
 
-//#define CC1200_RXONLY
+#define CC1200_RXONLY
 
 struct {
     uint32_t last_rx_time;
@@ -58,10 +57,10 @@ bool cc1200_reg_extended_write(cc1200_reg_extended_t address, uint8_t val) {
     return spi_rf_transact(3, tx, rx);
 }
 
-bool cc1200_fifo_read(uint8_t size, uint8_t *data) {
+bool cc1200_fifo_read(uint8_t size, packet_t *dest) {
     uint8_t fifo_size = cc1200_reg_extended_read(CC1200_NUM_RXBYTES);
     if (fifo_size < size) {
-        return false;
+        return fase;
     }
 
     uint8_t tx[size + 1];
@@ -72,33 +71,32 @@ bool cc1200_fifo_read(uint8_t size, uint8_t *data) {
     uint8_t rx[size + 1];
     bool res = spi_rf_transact(size + 1, tx, rx);
     for (uint8_t i = 0; i < size; i++) {
-        data[i] = rx[i + 1];
+        dest->data[i] = rx[i + 1];
     }
+    dest->len = size;
     return res;
 }
 
-bool cc1200_fifo_write(uint8_t size, uint8_t *data) {
+bool cc1200_fifo_write(const packet_t *pkt) {
     uint8_t fifo_size = 128 - cc1200_reg_extended_read(CC1200_NUM_TXBYTES);
-    if (fifo_size < size) {
+    if (fifo_size < pkt->len) {
         return false;
     }
 
-    uint8_t tx[size + 1];
+    uint8_t tx[pkt->len + 1];
     tx[0] = 0x40 | CC1200_FIFO;
-    for (uint8_t i = 0; i < size; i++) {
-        tx[i + 1] = data[i];
+    for (uint8_t i = 0; i < pkt->len; i++) {
+        tx[i + 1] = pkt->data[i];
     }
-    uint8_t rx[size + 1];
-    return spi_rf_transact(size + 1, tx, rx);
+    uint8_t rx[pkt->len + 1];
+    return spi_rf_transact(pkt->len + 1, tx, rx);
 }
 
-void cc1200_tx(size_t size, uint8_t *msg) {
-    assert(size < 128);
-#ifdef CC1200_RXONLY
-    (void)msg;
-#else
-    assert(cc1200_reg_write(CC1200_FIFO, size));
-    assert(cc1200_fifo_write(size, msg));
+void cc1200_tx(const packet_t *pkt) {
+    assert(pkt->len < 128);
+#ifndef CC1200_RXONLY
+    assert(cc1200_reg_write(CC1200_FIFO, pkt->len));
+    assert(cc1200_fifo_write(pkt));
     cc1200_command_strobe(CC1200_STX);
     telem_uint32("cc1200.tx_count", ++cc1200_state.tx_count);
 #endif
@@ -107,22 +105,23 @@ void cc1200_tx(size_t size, uint8_t *msg) {
 void cc1200_service(void) {
     bool received_pkt = gpio_get(GPIOC, 13);
     if (received_pkt) {
-        uint8_t buf[128];
+        packet_t pkt;
         uint8_t len = cc1200_reg_read(CC1200_FIFO);
         if (len > 128) {
             cc1200_command_strobe(CC1200_SFRX);
             return;
         }
         // + 2 for the extra RSSI and LQI
-        if (!cc1200_fifo_read(len + 2, buf)) {
+        if (!cc1200_fifo_read(len + 2, &pkt)) {
             cc1200_command_strobe(CC1200_SFRX);
             return;
         }
+        pkt.len -= 2;
         cc1200_state.last_rx_time = uptime_ms();
-        telem_uint8("cc1200.rssi", buf[len]);
-        telem_uint8("cc1200.lqi", buf[len + 1] & 0x7F);
+        telem_uint8("cc1200.rssi", pkt.data[pkt.len]);
+        telem_uint8("cc1200.lqi", pkt.data[pkt.len + 1] & 0x7F);
         telem_uint32("cc1200.rx_count", ++cc1200_state.rx_count);
-        cc1200_app_rx(len, buf);
+        cc1200_app_rx(&pkt);
     }
     if (uptime_ms() - cc1200_state.last_rx_time > 1000) {
         // it's been a while since we saw anything, what's up?

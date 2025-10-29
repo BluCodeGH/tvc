@@ -10,7 +10,7 @@
 #define USB USB_DRD_FS
 
 typedef struct {
-    uint8_t *transmit;
+    packet_t *transmit;
     size_t transmit_remaining;
     size_t tx_buffer_size;
 } endpoint_status_t;

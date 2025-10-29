@@ -30,42 +30,39 @@ uint32_t get_chepnr(uint32_t endpoint, uint32_t mask) {
     return get_field(*chp, mask);
 }
 
-size_t read_pma(uint32_t endpoint, size_t max_size, uint8_t *dest) {
+void read_pma(uint32_t endpoint, packet_t *dest) {
     uint32_t pma_addr = get_field(USB_DRD_PMA_BUFF[endpoint].RXBD, USB_PMA_RXBD_ADDR);
-    uint32_t size = get_field(USB_DRD_PMA_BUFF[endpoint].RXBD, USB_PMA_RXBD_COUNT);
-    size = MIN(size, max_size);
+    dest->len = get_field(USB_DRD_PMA_BUFF[endpoint].RXBD, USB_PMA_RXBD_COUNT);
+    assert(dest->len <= PACKET_SIZE);
     volatile uint32_t *source = (volatile uint32_t *)(USB_DRD_PMAADDR + pma_addr);
     uint32_t i;
-    for (i = 0; i + 3 < size; i += 4) {
-        *(uint32_t *)dest = *source;
-        dest += 4;
+    for (i = 0; i + 3 < dest->len; i += 4) {
+        *(uint32_t *)(dest->data + i) = *source;
         source++;
     }
-    for (; i < size; i += 1) {
-        *dest = (*source >> ((i % 4) * 8)) & 0xFF;
+    for (; i < dest->len; i += 1) {
+        dest->data[i] = (*source >> ((i % 4) * 8)) & 0xFF;
         dest++;
     }
-    return size;
 }
 
-void write_pma(uint32_t endpoint, size_t size, uint8_t *source) {
+void write_pma(uint32_t endpoint, const packet_t *source) {
     uint32_t pma_addr = get_field(USB_DRD_PMA_BUFF[endpoint].TXBD, USB_PMA_TXBD_ADDR);
     volatile uint32_t *dest = (volatile uint32_t *)(USB_DRD_PMAADDR + pma_addr);
     uint32_t i;
-    for (i = 0; i + 3 < size; i += 4) {
-        *dest = *(uint32_t *)source;
+    for (i = 0; i + 3 < source->len; i += 4) {
+        *dest = *(uint32_t *)(source->data + i);
         dest++;
-        source += 4;
     }
-    if (i < size) {
-        uint32_t mask = (1 << ((size - i) * 8)) - 1;
-        uint32_t last = *(uint32_t *)source & mask;
+    if (i < source->len) {
+        uint32_t mask = (1 << ((source->len - i) * 8)) - 1;
+        uint32_t last = *(uint32_t *)(source->data + i) & mask;
         *dest = last;
     }
 }
 
-void start_transmit(uint32_t endpoint, size_t size, uint8_t *data) {
-    write_pma(endpoint, size, data);
-    set_field(&USB_DRD_PMA_BUFF[endpoint].TXBD, USB_PMA_TXBD_COUNT, size);
+void start_transmit(uint32_t endpoint, const packet_t *data) {
+    write_pma(endpoint, data);
+    set_field(&USB_DRD_PMA_BUFF[endpoint].TXBD, USB_PMA_TXBD_COUNT, data->len);
     set_chepnr(endpoint, USB_CHEP_TX_STTX, 0x3); // STATTX = VALID
 }

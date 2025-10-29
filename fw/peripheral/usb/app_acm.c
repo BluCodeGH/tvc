@@ -5,34 +5,26 @@
 
 struct {
     bool setup;
-    uint8_t tx_buffer[128];
-    uint32_t tx_buffer_size;
+    packet_t tx_buffer;
     volatile bool rx_pending;
-    uint8_t lineCoding[7];
+    packet_t lineCoding;
 } acm_state = {0};
 
 void acm_service(void) {
-    if (acm_state.setup && acm_state.tx_buffer_size && !usb_transmit_busy(2)) {
-        usb_transmit(2, acm_state.tx_buffer_size, acm_state.tx_buffer);
-        acm_state.tx_buffer_size = 0;
+    if (acm_state.setup && acm_state.tx_buffer.len && !usb_transmit_busy(2)) {
+        usb_transmit(2, &acm_state.tx_buffer);
+        acm_state.tx_buffer.len = 0;
     }
     if (acm_state.rx_pending) {
-        uint8_t buf[128];
-        size_t len = read_pma(2, sizeof(buf), buf);
-        acm_app_rx(len, buf);
+        packet_t pkt;
+        read_pma(2, &pkt);
+        acm_app_rx(&pkt);
         acm_state.rx_pending = false;
     }
 }
 
-void acm_tx(size_t len, uint8_t *buf) {
-    while (len) {
-        if (acm_state.tx_buffer_size >= sizeof(acm_state.tx_buffer)) {
-            // cut off messages that would overflow the tx buffer
-            break;
-        }
-        acm_state.tx_buffer[acm_state.tx_buffer_size++] = *buf++;
-        len--;
-    }
+void acm_tx(const packet_t *pkt) {
+    pkt_append(&acm_state.tx_buffer, pkt);
 }
 
 void usb_app_init(void) {
@@ -58,7 +50,7 @@ void usb_app_out(uint32_t endpoint) {
     }
     if (endpoint == 0) {
         // Assume this was a set line coding call
-        read_pma(endpoint, sizeof(acm_state.lineCoding), acm_state.lineCoding);
+        read_pma(endpoint, &acm_state.lineCoding);
         usb_transmit(endpoint, 0, (uint8_t*)4); // send empty status transaction
         return;
     }
@@ -69,7 +61,7 @@ void usb_app_setup(packet_setup_t *setup) {
     if (setup->request == 0x20) { // Set line coding
         // Ignore, handled in usb_app_out
     } else if (setup->request == 0x21) { // Get line coding
-        usb_transmit(0, sizeof(acm_state.lineCoding), acm_state.lineCoding);
+        usb_transmit(0, &acm_state.lineCoding);
     } else if (setup->request == 0x22) { // Set control line state
         usb_transmit(0, 0, (uint8_t*)4); // send empty status transaction
     } else {

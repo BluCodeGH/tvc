@@ -43,8 +43,8 @@ void main(void) {
     }
 }
 
-void cc1200_app_rx(uint8_t len, uint8_t *buf) {
-    telem_buf("msg", len, buf);
+void cc1200_app_rx(packet_t *pkt) {
+    telem_buf("msg", pkt->len, pkt->data);
 }
 
 void acm_app_rx(size_t len, uint8_t *buf) {

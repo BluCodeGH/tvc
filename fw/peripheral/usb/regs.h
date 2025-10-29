@@ -1,4 +1,5 @@
 #pragma once
+#include "util/packet.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -12,7 +13,7 @@
 
 void set_chepnr(uint32_t endpoint, uint32_t mask, uint32_t val);
 uint32_t get_chepnr(uint32_t endpoint, uint32_t mask);
-size_t read_pma(uint32_t endpoint, size_t max_size, uint8_t *dest);
-void write_pma(uint32_t endpoint, size_t size, uint8_t *source);
+void read_pma(uint32_t endpoint, packet_t *dest);
+void write_pma(uint32_t endpoint, const packet_t *source);
 
-void start_transmit(uint32_t endpoint, size_t size, uint8_t *data);
+void start_transmit(uint32_t endpoint, const packet_t *data);
