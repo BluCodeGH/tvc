@@ -2,3 +2,4 @@
 ~*.lck
 fw/build
 *.pyc
+target/
